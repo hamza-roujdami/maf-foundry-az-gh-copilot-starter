@@ -1,0 +1,47 @@
+{
+  // Per-repo MCP servers for this MAF + Foundry + Azure coding agent.
+  // Committed so the setup is reproducible for any teammate / CI. Mirrors the
+  // proven global definitions. VS Code merges these with user-level servers.
+  "servers": {
+    // Rule 0 — verify MAF / Foundry / Azure SDK APIs before non-trivial code.
+    "microsoftdocs/mcp": {
+      "type": "http",
+      "url": "https://learn.microsoft.com/api/mcp"
+    },
+    // Azure resource operations: validate, deploy, diagnostics, cost, RBAC.
+    "com.microsoft/azure": {
+      "type": "stdio",
+      "command": "dnx",
+      "args": ["Azure.Mcp@3.0.0-beta.6", "--yes", "--", "server", "start"]
+    },
+    // Repository, issues, and pull-request operations.
+    "io.github.github/github-mcp-server": {
+      "type": "http",
+      "url": "https://api.githubcopilot.com/mcp/"
+    },
+    // Convert provided docs (PDF / Word) to markdown when assessing a use case.
+    "microsoft/markitdown": {
+      "type": "stdio",
+      "command": "uvx",
+      "args": ["markitdown-mcp@0.0.1a4"]
+    },
+    // Optional, discovery only: natural-language access to Microsoft 365
+    // (meetings / emails / Teams / docs) to seed docs/context.md during Assess.
+    // Returns data only after Entra admin consent + sign-in. Reads the
+    // signed-in identity's tenant. See .github/plugins/work-iq/README.md.
+    "microsoft/workiq": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@microsoft/workiq@latest", "mcp"]
+    },
+    // Microsoft Foundry MCP Server (preview) — cloud-hosted, Entra ID (OBO).
+    // Model catalog, deployments, knowledge/index, evaluation, agents. Returns
+    // data only after az sign-in + Contributor on the Foundry project. The older
+    // local uvx mcp-foundry is deprecated. See .github/plugins/foundry-mcp.
+    "azure-ai/foundry-mcp": {
+      "type": "http",
+      "url": "https://mcp.ai.azure.com"
+    }
+  },
+  "inputs": []
+}

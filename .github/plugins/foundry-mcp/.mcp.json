@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "foundry-mcp-remote": {
+      "type": "http",
+      "url": "https://mcp.ai.azure.com"
+    }
+  }
+}

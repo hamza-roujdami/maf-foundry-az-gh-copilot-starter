@@ -1,0 +1,22 @@
+name: azure-skills
+version: 1.0.0
+description: Microsoft Azure MCP and Skills integration for cloud resource management, deployments, and Azure services. Manage your Azure infrastructure, monitor applications, and deploy resources directly from your agent harness.
+
+# Multi-harness installer descriptor. With APM (https://github.com/microsoft/apm)
+# a single command installs the upstream plugin (skills + MCP) across GitHub
+# Copilot, Claude Code, Cursor, OpenCode, Codex and Gemini:
+#
+#   apm install microsoft/azure-skills
+#
+# This vendored folder is a pinned pointer to the upstream package so the
+# dependency is discoverable in-repo. The full skills payload is pulled by the
+# installer / host (see README.md), keeping this repo lean.
+marketplace:
+  owner:
+    name: Microsoft
+    url: https://www.microsoft.com
+  packages:
+    - name: azure
+      description: Microsoft Azure MCP integration for cloud resource management, deployments, and Azure services.
+      source: github:microsoft/azure-skills
+      homepage: https://github.com/microsoft/azure-skills

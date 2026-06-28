@@ -1,0 +1,38 @@
+# apm.yml — Agent Package Manager manifest (https://github.com/microsoft/apm)
+#
+# Declares this coding-agent harness's agentic dependencies (skills, plugins, MCP
+# servers) so anyone who clones the repo gets the SAME setup in ONE command —
+# without any global extensions/plugins installed:
+#
+#   curl -sSL https://aka.ms/apm-unix | sh    # install APM once (Windows: irm https://aka.ms/apm-windows | iex)
+#   apm install                               # reproduce skills + plugins + MCP across the detected client
+#
+# Multi-harness: GitHub Copilot, Claude Code, Cursor, Codex, OpenCode, Gemini,
+# Windsurf, Kiro. The committed .vscode/mcp.json remains the VS Code-native wiring;
+# this manifest is the portable, any-host equivalent.
+
+name: maf-foundry-az-gh-copilot-starter
+version: 1.0.0
+
+dependencies:
+  apm:
+    # Azure + Foundry skills (the brain) + Azure MCP Server (the hands) + Foundry MCP.
+    - microsoft/azure-skills
+    # Optional, discovery only: natural-language access to Microsoft 365 to seed
+    # docs/context.md during Assess. Needs Entra admin consent + sign-in, and reads
+    # the signed-in identity's tenant — treat customer M365 as sensitive.
+    # See .github/plugins/work-iq/README.md before enabling for customer data.
+    - microsoft/work-iq
+
+  mcp:
+    # Repo / issues / PR operations over HTTPS (uses your GitHub sign-in).
+    - name: io.github.github/github-mcp-server
+      transport: http
+    # Rule 0 — official Microsoft Learn docs MCP (verify MAF / Foundry / Azure APIs).
+    - name: com.microsoft/microsoft-learn-mcp
+      transport: http
+    # Not declared here (kept VS Code-native in .vscode/mcp.json):
+    #   - markitdown (uvx markitdown-mcp) — not published to the MCP registry.
+    #   - Foundry MCP (https://mcp.ai.azure.com) — raw-URL remote server.
+    #   - Work IQ (npx @microsoft/workiq) — wired via the microsoft/work-iq plugin above.
+    # Azure + Foundry MCP also arrive through the microsoft/azure-skills plugin.
